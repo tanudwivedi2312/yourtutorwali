@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Tutor Wali | Coaching Classes</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- 1. CSS (इसे अपनी फाइल के <style> टैग में रखें) -->
+<!-- ========================================== -->
+<style>
+    .navbar {
+        background-color: #161b22;
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .nav-logo {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-links li a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+        color: #f39c12;
+    }
+
+    .btn-join {
+        background-color: #f39c12;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: 600 !important;
+        color: #000 !important;
+    }
+
+    /* मोबाइल मेनू टॉगल बटन (डेस्कटॉप पर छुपा रहेगा) */
+    .menu-toggle {
+        display: none;
+        cursor: pointer;
+        font-size: 24px;
+        color: #fff;
+    }
+
+    /* फोन स्क्रीन के लिए रिस्पॉन्सिव डिज़ाइन */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background-color: #161b22;
+            width: 220px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+            align-items: flex-start;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links li {
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        .nav-links li a {
+            display: block;
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- ========================================== -->
+<!-- 2. HTML (इसे अपने पेज पर नेविगेशन की जगह रखें) -->
+<!-- ========================================== -->
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo-area">
+            <img src="logo.jpeg" alt="Your Tutor Wali Logo" class="nav-logo">
+        </div>
+        
+        <!-- मोबाइल के लिए थ्री-डॉट आइकॉन -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+
+        <ul class="nav-links" id="nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#subjects">Subjects</a></li>
+            <li><a href="#enroll-form">Enrollment</a></li>
+            <li><a href="#certificate">Certificate</a></li>
+            <li><a href="#footer">Contact us</a></li>
+            <li><a href="login.html" class="btn-join">Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ========================================== -->
+<!-- 3. JavaScript (इसे अपनी फाइल के <script> टैग में रखें) -->
+<!-- ========================================== -->
+<script>
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+
+    mobileMenu.addEventListener('click', () => {
+        navList.classList.toggle('active');
+    });
+</script>
+
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <h4>Better Guidance, Better Future!</h4>
+            <h1>YOUR TUTOR WALI <br><span class="highlight">COACHING CLASSES</span></h1>
+            <p class="tagline">Learn Today, Lead Tomorrow</p>
+            <div class="board-badges">
+                <span>1st TO 12th CLASSES</span>
+                <span>STATE BOARD</span>
+                <span>CBSE BOARD <i class="fas fa-check-circle"></i></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">About Our Mission</h2>
+                <p>At <strong>Your Tutor Wali</strong>, we provide top-tier educational guidance for students from Class 1 to 12th. Our goal is to create a strong foundation that empowers students to excel in their academic journey.</p>
+                <div class="motto-box">
+                    <i class="fas fa-quote-left"></i>
+                    <p>Good Teaching, Better Tomorrow. Focus, Discipline, Success.</p>
+                </div>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <div>
+                        <h4>Expert Faculty</h4>
+                        <p>Learn from the best educators in a focused environment.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <div>
+                        <h4>Online & Offline</h4>
+                        <p>Flexible learning modes to suit every student's needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Online & Offline सेक्शन के बाद इसे पेस्ट करें -->
+
+<div class="info-box">
+    <div>
+        <h4>Online & Offline</h4>
+        <p>Flexible learning modes to suit every student's needs.</p>
+    </div>
+</div>
+
+<!-- एनिमेटेड सिंगल मेमोरी बॉक्स -->
+<div class="memories-section">
+    <h3>Our Memories</h3>
+    <div class="memory-slider-box">
+      <div class="memory-slide active"><img src="meet.png" alt="Memory 1"></div>
+        <div class="memory-slide"><img src="off class.png" alt="Memory 2"></div>
+        <div class="memory-slide"><img src="teacher.png" alt="Memory 3"></div>
+        <div class="memory-slide"><img src="certifi.png " alt="Memory 4"></div>
+    </div>
+</div>
+
+<style>
+    .info-box {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: #f9f9f9;
+        border-radius: 6px;
+    }
+    .memories-section {
+        margin-top: 20px;
+    }
+    .memories-section h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: #333;
+    }
+    .memory-slider-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        background-color: #000;
+    }
+    .memory-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+    .memory-slide.active {
+        opacity: 1;
+    }
+    .memory-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1);
+        transition: transform 4s ease;
+    }
+    .memory-slide.active img {
+        transform: scale(1.08);
+    }
+</style>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.memory-slide');
+        if (slides.length > 0) {
+            let currentIndex = 0;
+            setInterval(() => {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].classList.add('active');
+            }, 3000);
+        }
+    });
+</script>
+
+    <div class="tutor-wali-mission-container">
+  
+  <!-- 1. एनीमेशन वाली सर्कुलर फोटो का बॉक्स -->
+  <div class="founder-photo-wrapper">
+    <!-- घूमता हुआ बैकग्राउंड बॉर्डर ग्लो -->
+    <div class="spinning-glow-border"></div>
+    <!-- मुख्य फोटो का कंटेनर -->
+    <div class="founder-main-image">
+      <!-- यहाँ पर अपनी फोटो का लिंक (URL) डालें -->
+      <img src="tanu.png" alt="Miss Tanu Dwivedi">
+    </div>
+  </div>
+
+  <!-- 2. विज़न, मिशन और मोटिवेशनल टेक्स्ट का बॉक्स -->
+  <div class="mission-content-box">
+    <!-- मुख्य विज़न और जर्नी -->
+    <p class="mission-main-text">
+      "Hello, I am <strong>Tanu Dwivedi</strong>, Founder of <em>Your Tutor Wali</em>. <br><br>
+      As a B.Tech Biotech graduate, I have always believed that education is the ultimate catalyst for growth. Every day, children go to school, but is a single 45-minute lecture truly enough to shape their entire future? The honest answer is no. To truly excel and build a rock-solid foundation, students deeply need personalized guidance, extra support, and right mentorship. <br><br>
+      Driven by this exact need, I decided to turn my ideas into reality and founded <em>Your Tutor Wali</em>. Our mission is simple yet powerful: to bridge this learning gap, strengthen their academic roots, and empower every student to illuminate their career paths. Together, let’s unlock your child’s true potential and secure a brighter tomorrow!"
+    </p>
+    
+    <!-- 3. दो लाइन की मोटिवेशनल लाइन्स -->
+    <p class="mission-motivation-lines">
+      <em>Let’s begin the journey today with a rock-solid foundation,<br>
+      And give the wings of success to our children's future.</em>
+    </p>
+    
+    <!-- 4. टाइपिंग एनीमेशन वाला नाम -->
+    <div class="typing-animation-wrapper">
+      <span class="dash-prefix">-</span>
+      <span class="typing-effect-text">Miss Tanu Dwivedi</span>
+    </div>
+  </div>
+
+  <!-- 5. सभी एनीमेशन और स्टाइलिंग की CSS (इंटरनल) -->
+  <style>
+    /* मुख्य कंटेनर की स्टाइल */
+    .tutor-wali-mission-container {
+      display: flex;
+      align-items: flex-start;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 25px auto;
+      border: 1px solid #f0f0f0;
+    }
+
+    /* फोटो का बाहरी एनीमेशन बॉक्स */
+    .founder-photo-wrapper {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* घूमता हुआ डैश बॉर्डर ग्लो */
+    .spinning-glow-border {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px dashed #ffae00;
+      animation: spinGlowEffect 10s linear infinite;
+    }
+
+    /* एक्चुअल इमेज की स्टाइलिंग */
+    .founder-main-image {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .founder-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* टेक्स्ट बॉक्स की स्टाइल */
+    .mission-content-box {
+      margin-left: 30px;
+      flex-grow: 1;
+    }
+
+    .mission-main-text {
+      font-size: 15.5px;
+      color: #333333;
+      margin: 0 0 15px 0;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    /* मोटिवेशनल लाइन्स को अलग दिखाने के लिए स्टाइल */
+    .mission-motivation-lines {
+      font-size: 15px;
+      color: #007bff;
+      font-weight: 500;
+      line-height: 1.6;
+      margin: 0 0 15px 0;
+      border-left: 3px solid #007bff;
+      padding-left: 12px;
+    }
+
+    /* टाइपिंग एनीमेशन रैपर */
+    .typing-animation-wrapper {
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: bold;
+      color: #270acb;
+      margin-top: 10px;
+    }
+
+    .dash-prefix {
+      margin-right: 6px;
+      color: #007bff;
+    }
+
+    /* ऑटो-टाइपिंग इफ़ेक्ट */
+    .typing-effect-text {
+      border-right: 2px solid #007bff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typewriterAnimation 5s steps(17) infinite;
+    }
+
+    /* --- एनीमेशन की कीफ्रेम्स (Keyframes) --- */
+    
+    /* 1. फोटो स्पिन एनीमेशन */
+    @keyframes spinGlowEffect {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 2. नाम के लिए टाइपराइटर और डिलीट एनीमेशन */
+    @keyframes typewriterAnimation {
+      0%, 100% { width: 0; border-color: transparent; }
+      20%, 60% { width: 17ch; border-color: #007bff; } /* "Miss Tanu Dwivedi" में 17 कैरेक्टर हैं */
+      70%, 90% { width: 0; border-color: #007bff; }
+    }
+
+    /* रिस्पॉन्सिव डिज़ाइन (मोबाइल स्क्रीन के लिए) */
+    @media (max-width: 768px) {
+      .tutor-wali-mission-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+      .mission-content-box {
+        margin-left: 0;
+        margin-top: 20px;
+      }
+      .mission-motivation-lines {
+        border-left: none;
+        border-top: 2px solid #007bff;
+        padding-left: 0;
+        padding-top: 10px;
+      }
+      .typing-animation-wrapper {
+        justify-content: center;
+      }
+    }
+  </style>
+</div>
+
+    <!-- Enrollment Panel -->
+ <section id="enroll-form" class="enroll-section">
+  <div class="container">
+    <div class="class-text-center">
+      <h2>Student Enrollment</h2>
+      <p>Fill the details below to start your journey.</p>
+    </div>
+    
+    <div class="class-row">
+      <!-- फॉर्म इनपुट की जगह यहाँ इमेज बॉक्स लगाया गया है -->
+      <div class="class-input-group" style="text-align: center; margin-bottom: 20px;">
+        <img src="banner.jpeg" alt="Student Enrollment Image" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #ccc;">
+      </div>
+
+      <!-- ENROLL NOW बटन को Google के लिंक से जोड़ा गया है -->
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="https://forms.gle/anwMNZPkfKLH8rK8A" target="_blank" style="text-decoration: none;">
+          <button class="btn-enroll" id="enroll-now" type="button" style="padding: 12px 30px; font-size: 16px; font-weight: bold; cursor: pointer;">
+            ENROLL NOW
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Subjects & Features -->
+    <section id="subjects" class="subjects-section">
+        <div class="container">
+            <h2 class="text-center">Our Curriculum</h2>
+            <div class="subject-tags">
+                <span>ENGLISH</span>
+                <span>HINDI</span>
+                <span>Sanskrit</span>
+                <span>MATHEMATICS</span>
+                <span>SCIENCE</span>
+                <span>Physics</span>
+                <span>Chemistry</span>
+                <span>Biology</span>
+                <span>Accountancy</span>
+                <span>History</span>
+                <span>Political Science</span><span>Geography</span><span>Sociology</span><span>Physiology</span><span>Economics</span><span>Business Studies</span><span>Agricultural Science</span>
+                <span>Home Science</span> <span>And All Other</span>
+            </div>
+            
+            <div class="features-grid">
+                <div class="card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Regular Doubt Sessions</h3>
+                    <p>Every doubt is important for us!</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-edit"></i>
+                    <h3>Regular Test</h3>
+                    <p>Practice more, Perform better!</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Concept Based</h3>
+                    <p>Understand deeply, Score highly!</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Personal Attention</h3>
+                    <p>Focus on every individual student!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="certificate" class="certificate-section">
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll Card - Your Tutor Wali</title>
+  
+  <style>
+    /* ==========================================================================
+       CARD STYLES (HTML aur CSS ko ek sath merge kiya gaya hai)
+       ========================================================================== */
+    
+    /* Card Container Ki Styling */
+    .enroll-card {
+      width: 320px; /* Chota aur standard size */
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Halka shadow premium look ke liye */
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin: 40px auto; /* Center align karne ke liye aur upar-niche space ke liye */
+      border: 1px solid #e0e0e0;
+    }
+
+    /* Hover Effect (Card par mouse le jane par move hoga) */
+    .enroll-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Image Box Styling */
+    .card-image-box {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background-color: #f4f4f4; /* Image load hone tak placeholder color */
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Image bina stretch hue fit ho jayegi */
+      transition: transform 0.3s ease;
+    }
+
+    .enroll-card:hover .card-img {
+      transform: scale(1.05); /* Hover par halka zoom effect */
+    }
+
+    /* Content & Details Styling */
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 1.25rem;
+      color: #1e2a38; /* Aapki site ke dark blue theme se match karta color */
+      font-weight: 700;
+    }
+
+    .card-description {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    /* Medium Size Enroll Now Button */
+    .enroll-btn {
+      display: inline-block;
+      padding: 10px 24px; /* Medium size padding */
+      background-color: #1e2a38; /* Aapki site ke dark blue footer se match karta color */
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+      box-shadow: 0 3px 10px rgba(30, 42, 56, 0.2);
+    }
+
+    /* Button Hover Effect (Aapke top header ke "JOIN NOW" jaisa yellow/orange) */
+    .enroll-btn:hover {
+      background-color: #f1a123; 
+      color: #1e2a38;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== CARD START ==================== -->
+  <div class="enroll-card">
+    <!-- Upar ka Image Box -->
+    <div class="card-image-box">
+      <!-- Yahan apni image ka path/link daalein -->
+      <img src="cerificate.png" alt="Course Image" class="card-img">
+    </div>
+    
+    <!-- Card Content & Button -->
+    <div class="card-content">
+      <h3 class="card-title">Enroll Now Certificate</h3>
+      <p class="card-description">Towards Success With Certified Knowledge</p>
+      
+      <!-- Medium size Enroll Now Button -->
+      <a href="https://forms.gle/2QKyEWxZQLyRGDui8" class="enroll-btn">ENROLL NOW</a>
+    </div>
+  </div>
+  <!-- ==================== CARD END ==================== -->
+
+</body>
+</html>
+    </section>
+    <!-- Footer -->
+    <footer>
+         <section id="footer" class="footer-section">
+        <div class="container text-center">
+            <h3>Your Success is Our Goal!</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Head Office & Main Branch Maruti Nagar, Sharda Colony, Satna, M.P</p>
+            <div class="contact-links">
+                <a href="tel:6263156364" class="call-btn"><i class="fas fa-phone"></i> Call: 9232852569</a>
+                <a href="https://wa.link/q9mmao" class="wa-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+</body>
+</html>
+            <p class="copyright">Thanks For Visiting❤️</p>
+        </div>
+        </section>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
